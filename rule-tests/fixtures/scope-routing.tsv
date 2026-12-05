@@ -181,6 +181,7 @@ rules/strict/security/no-jwt-none-algorithm-js.yml	all	exclude
 rules/strict/security/no-jwt-none-algorithm-tsx.yml	all	exclude
 rules/strict/security/no-jwt-none-algorithm.yml	all	exclude
 rules/strict/security/no-module-scope-mutable-state.yml	non-frontend	exclude
+rules/strict/security/no-private-forge-request-atlassian.yml	all	exclude
 rules/strict/security/no-sensitive-data-logging-js.yml	all	exclude
 rules/strict/security/no-sensitive-data-logging-tsx.yml	all	exclude
 rules/strict/security/no-sensitive-data-logging.yml	all	exclude
@@ -227,6 +228,8 @@ rules/strict/security/review-untrusted-authorization-identity.yml	all	exclude
 rules/strict/security/review-webtrigger-html-response-js.yml	all	exclude
 rules/strict/security/review-webtrigger-html-response-tsx.yml	all	exclude
 rules/strict/security/review-webtrigger-html-response.yml	all	exclude
+rules/strict/security/review-webtrigger-literal-secret.yml	all	exclude
+rules/strict/security/review-wildcard-postmessage-origin.yml	all	exclude
 rules/strict/triggers/prefer-trigger-filter.yml	manifest	include
 rules/ecosol/devtools/require-catalog-component-kind.yml	catalog	include
 rules/ecosol/devtools/require-catalog-user-owner.yml	catalog	include
