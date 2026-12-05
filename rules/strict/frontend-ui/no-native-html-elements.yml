@@ -44,6 +44,11 @@ ignores:
   - "**/dist/**"
   - "**/coverage/**"
   - "**/specs/**"
+  - "**/*.test.tsx"
+  - "**/*.spec.tsx"
+  - "**/*.test.jsx"
+  - "**/*.spec.jsx"
+  - "**/__tests__/**"
 metadata:
   category: frontend-ui
   references:
@@ -54,6 +59,8 @@ metadata:
   impact: high
   impact-rationale: >-
     UI Kit component documentation supports its reconciler-based component model. Genuine unsupported native elements in a UI Kit root can prevent the app UI from rendering, a substantial application failure. This consequence does not apply to valid DOM rendering in Custom UI.
-  scope-profile:
-    - frontend
-    - tests
+  scope-profile: [unique]
+  scope-rationale: >-
+    Keep the frontend boundary but exclude JSX test/spec filenames and __tests__ directories,
+    where native DOM fixtures need not render through UI Kit. The test/ and tests/ directory
+    names alone do not exempt a file. See rule-tests/fixtures/scope-routing.tsv.

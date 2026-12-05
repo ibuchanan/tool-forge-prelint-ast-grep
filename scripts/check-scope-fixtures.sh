@@ -51,10 +51,13 @@ while IFS=$'\t' read -r rule scope tests; do
     exit 1
     ;;
   esac
-  [[ $tests == include || $tests == exclude ]] || {
+  case $tests in
+  include | exclude | exclude-named) ;;
+  *)
     printf 'Unknown test policy: %s\n' "$tests" >&2
     exit 1
-  }
+    ;;
+  esac
   id=${rule##*/}
   id=${id%.yml}
   tier=${rule#rules/}
@@ -134,7 +137,8 @@ while IFS=$'\t' read -r rule scope tests; do
         expected=$included
         case $prefix in
         nested/dist | node_modules | dep/node_modules | dist | coverage | nested/coverage | specs | nested/specs) expected=false ;;
-        test | tests | __tests__ | tests/helpers | tests/config) [[ $tests == include ]] || expected=false ;;
+        __tests__) [[ $tests == include ]] || expected=false ;;
+        test | tests | tests/helpers | tests/config) [[ $tests != exclude ]] || expected=false ;;
         esac
         [[ $expected == false ]] || printf '%s\n' "$path" >>"$work/expected"
       done
@@ -148,6 +152,15 @@ while IFS=$'\t' read -r rule scope tests; do
           printf '%s\n' "$path" >>"$work/expected"
         fi
       done
+      if [[ $tests == exclude-named && $directory == frontend ]]; then
+        for path in "test/frontend/source.test.$ext" "src/frontend/source.spec.$ext" "src/frontend/__tests__/fixture.$ext"; do
+          mkdir -p "$app/$(dirname "$path")"
+          ln "$payload" "$app/$path"
+        done
+        mkdir -p "$app/src/frontend"
+        ln "$payload" "$app/src/frontend/$name"
+        printf '%s\n' "src/frontend/$name" >>"$work/expected"
+      fi
       if [[ $scope == entry && $directory == src ]]; then
         for prefix in . nested build fixtures tests/helpers tests/config dist coverage specs node_modules; do
           path="$prefix/src/index.$ext"

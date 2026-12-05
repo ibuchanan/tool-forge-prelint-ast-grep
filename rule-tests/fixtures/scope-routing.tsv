@@ -140,7 +140,7 @@ rules/strict/frontend-ui/no-deprecated-table.yml	frontend	include
 rules/strict/frontend-ui/no-hand-built-forge-module-url-js.yml	frontend	exclude
 rules/strict/frontend-ui/no-hand-built-forge-module-url-tsx.yml	frontend	exclude
 rules/strict/frontend-ui/no-hand-built-forge-module-url.yml	frontend	exclude
-rules/strict/frontend-ui/no-native-html-elements.yml	frontend	include
+rules/strict/frontend-ui/no-native-html-elements.yml	frontend	exclude-named
 rules/strict/frontend-ui/no-render-from-forge-react.yml	frontend	include
 rules/strict/frontend-ui/require-forge-reconciler-render.yml	frontend-index	include
 rules/strict/imports/no-deprecated-storage-import-only.yml	all	include

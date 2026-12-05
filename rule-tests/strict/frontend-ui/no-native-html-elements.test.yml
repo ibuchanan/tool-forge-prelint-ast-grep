@@ -2,6 +2,7 @@ id: no-native-html-elements
 valid:
   - "<Box>hello</Box>"
   - "<Stack><Text>content</Text></Stack>"
+  - "<Button>Open</Button>"
 invalid:
   - "<div>hello</div>"
   - "<button onClick={handleClick}>Submit</button>"
