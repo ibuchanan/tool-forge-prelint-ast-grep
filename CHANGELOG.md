@@ -2,6 +2,37 @@
 
 All notable changes to this project are documented here.
 
+## [0.14.0] - 2026-12-05
+
+### 🚀 Features
+
+- *(security)* Add Forge security review rules and mapping
+- *(security)* Review anonymous and unlicensed module access
+- *(security)* Review development-tunnel egress
+- *(security)* Review shared-hosting wildcard egress
+- *(security)* Review subprocess and filesystem imports
+- *(security)* Review environment values in JSX output
+- *(security)* Review interpolated HTML web-trigger responses
+- *(security)* Review direct payload merge risks
+- *(scripts)* Support composed prepare tasks
+
+### 🐛 Bug Fixes
+
+- *(security)* Reconcile manifest egress and script CSP checks
+- *(security)* Detect process.env mutations
+- *(rules)* Relax owner-managed app conventions
+- *(rules)* Ignore test-only JSX in native HTML checks
+
+### 🧪 Testing
+
+- *(rules)* Cover missing security rule routing
+
+### ⚙️ Miscellaneous Tasks
+
+- *(vendor)* Add Forge skills submodule
+- *(agents)* Add lint rule authoring skill
+- *(vendor)* Remove unused submodules
+
 ## [0.13.2] - 2026-11-08
 
 ### 🐛 Bug Fixes
