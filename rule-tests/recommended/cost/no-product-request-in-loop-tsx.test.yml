@@ -1,8 +1,22 @@
 id: no-product-request-in-loop-tsx
 valid:
   - "api.asUser().requestJira(route`/rest/api/3/issue/${issueId}`)"
+  - |
+    const verified = await authenticate(
+      (path, signal) => api.asUser().requestJira(route`/rest/api/3/${path}`, { signal }),
+      site,
+    );
+  - |
+    const read = (path: string) => api.asApp().requestJira(route`/rest/api/3/${path}`);
+    await read("myself");
 invalid:
   - |
     issueIds.forEach(id => {
       api.asUser().requestJira(route`/rest/api/3/issue/${id}`)
     })
+  - |
+    for (const key of keys) {
+      await api.asApp().requestJira(route`/rest/api/3/issue/${key}`);
+    }
+  - |
+    await Promise.all(keys.map((key) => api.asApp().requestJira(route`/rest/api/3/issue/${key}`)));

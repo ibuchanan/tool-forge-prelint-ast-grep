@@ -4,7 +4,9 @@ severity: warning
 message: >
   Avoid Atlassian product API requests inside loops or array callbacks.
 note: >
-  Product requests in repeated callbacks often create N+1 API patterns. Prefer
+  Product requests in repeated callbacks often create N+1 API patterns. Only array iteration
+  methods are treated as repeat sites; callbacks passed to other functions are not
+  judged. Prefer
   bulk endpoints, search fields, batching, or bounded pagination.
   See Forge cost optimisation guidance on avoiding N+1 API patterns:
   https://developer.atlassian.com/platform/forge/optimise-forge-costs/
@@ -20,14 +22,26 @@ rule:
       - kind: do_statement
       - kind: arrow_function
         inside:
-          stopBy: end
-          kind: call_expression
-          regex: '\.(map|forEach|flatMap|reduce|some|every|filter)\s*\('
+          kind: arguments
+          inside:
+            kind: call_expression
+            has:
+              field: function
+              kind: member_expression
+              has:
+                field: property
+                regex: "^(map|forEach|flatMap|reduce|some|every|filter|find|findIndex)$"
       - kind: function_expression
         inside:
-          stopBy: end
-          kind: call_expression
-          regex: '\.(map|forEach|flatMap|reduce|some|every|filter)\s*\('
+          kind: arguments
+          inside:
+            kind: call_expression
+            has:
+              field: function
+              kind: member_expression
+              has:
+                field: property
+                regex: "^(map|forEach|flatMap|reduce|some|every|filter|find|findIndex)$"
 ignores:
   - "**/node_modules/**"
   - "**/dist/**"

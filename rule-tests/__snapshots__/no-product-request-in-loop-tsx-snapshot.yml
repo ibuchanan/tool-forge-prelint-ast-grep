@@ -1,20 +1,71 @@
 id: no-product-request-in-loop-tsx
 snapshots:
-  ? |
-    issueIds.forEach(id => {
-      api.asUser().requestJira(route`/rest/api/3/issue/${id}`)
-    })
-  : labels:
+  "await Promise.all(keys.map((key) => api.asApp().requestJira(route`/rest/api/3/issue/${key}`)));\n":
+    labels:
+    - source: api.asApp().requestJira(route`/rest/api/3/issue/${key}`)
+      style: primary
+      start: 36
+      end: 92
+    - source: map
+      style: secondary
+      start: 23
+      end: 26
+    - source: keys.map
+      style: secondary
+      start: 18
+      end: 26
+    - source: keys.map((key) => api.asApp().requestJira(route`/rest/api/3/issue/${key}`))
+      style: secondary
+      start: 18
+      end: 93
+    - source: ((key) => api.asApp().requestJira(route`/rest/api/3/issue/${key}`))
+      style: secondary
+      start: 26
+      end: 93
+    - source: (key) => api.asApp().requestJira(route`/rest/api/3/issue/${key}`)
+      style: secondary
+      start: 27
+      end: 92
+  "for (const key of keys) {\n  await api.asApp().requestJira(route`/rest/api/3/issue/${key}`);\n}\n":
+    labels:
+    - source: api.asApp().requestJira(route`/rest/api/3/issue/${key}`)
+      style: primary
+      start: 34
+      end: 90
+    - source: |-
+        for (const key of keys) {
+          await api.asApp().requestJira(route`/rest/api/3/issue/${key}`);
+        }
+      style: secondary
+      start: 0
+      end: 93
+  "issueIds.forEach(id => {\n  api.asUser().requestJira(route`/rest/api/3/issue/${id}`)\n})\n":
+    labels:
     - source: api.asUser().requestJira(route`/rest/api/3/issue/${id}`)
       style: primary
       start: 27
       end: 83
+    - source: forEach
+      style: secondary
+      start: 9
+      end: 16
+    - source: issueIds.forEach
+      style: secondary
+      start: 0
+      end: 16
     - source: |-
         issueIds.forEach(id => {
           api.asUser().requestJira(route`/rest/api/3/issue/${id}`)
         })
       style: secondary
       start: 0
+      end: 86
+    - source: |-
+        (id => {
+          api.asUser().requestJira(route`/rest/api/3/issue/${id}`)
+        })
+      style: secondary
+      start: 16
       end: 86
     - source: |-
         id => {
